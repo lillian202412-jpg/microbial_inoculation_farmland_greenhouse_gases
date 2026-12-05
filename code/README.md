@@ -42,11 +42,7 @@ The [soil results workbook](../supporting-information/analysis-workbooks/soil_mo
 
 ### Table S4 Pearson correlations
 
-The [correlation workbook](../supporting-information/analysis-workbooks/pearson_correlations.xlsx) contains gas-specific observations and saved correlation output in `CH` (CH₄), `CO` (CO₂) and `NO` (N₂O). The formatted summary is in `Sheet1!B18:M27`. For each gas and trait, select rows with numeric values for both variables and calculate Pearson's correlation on those pairs.
-
-The stored summary agrees with Table S4 for all 30 gas–trait combinations. Checking the paired data gives the displayed correlation, two-sided P value and sample size for 23 combinations; a further six have no pairs in either source. One combination needs clarification.
-
-**CO₂ and water-use efficiency (WUE).** Table S4 and the workbook summary report `n = 0`. In the `CO` sheet, columns C (CO₂) and U (WUE) contain 23 numeric pairs (`r = −0.0822`); the WUE cells in the saved statistical output (`AS3:AS5`) are blank. The two-sided P value from those 23 pairs is 0.7091. The workbook does not document a selection rule that explains the difference.
+The [correlation workbook](../supporting-information/analysis-workbooks/pearson_correlations.xlsx) contains gas-specific observations and saved statistical output in the sheets `CH` (CH₄), `CO` (CO₂) and `NO` (N₂O). The Table S4 summary in `Sheet1!B18:M27` lists the Pearson correlation coefficient, two-sided P value and sample size for each gas and trait.
 
 ## Microbial community
 
