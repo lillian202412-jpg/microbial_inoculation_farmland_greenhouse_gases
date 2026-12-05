@@ -1,6 +1,6 @@
 # Microbial inoculation reshapes soil microbial networks and greenhouse gas emissions across farmlands
 
-[Download the Supporting Information (Word)](supporting-information/Supporting_Information_Tables_S1-S4.docx) for Tables S1–S4, the inoculant and plant lists, and the accompanying references.
+[Download the Supporting Information (Word)](supporting-information/Supporting_Information_Figures_S1-S9_Tables_S1-S4.docx) for Figures S1–S9 with captions, Tables S1–S4, the inoculant and plant lists, and the accompanying references.
 
 | Supplementary result | Code or workbook |
 | --- | --- |
