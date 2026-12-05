@@ -23,4 +23,4 @@ Outputs under `sequencing-run/fastq_data/deblur_results/` include `merged_table.
 
 ## Taxonomy and subsequent analysis
 
-The manuscript reports an RDP classifier for genus assignment. The available project scripts instead invoke a SILVA classifier, so the RDP classification step remains unavailable in this release. Downstream community analyses use separately prepared input tables. See [community analyses](../community/).
+The study used the RDP Classifier through [rrnDB Estimate](https://rrndb.umms.med.umich.edu/estimate/) to assign genus names to representative 16S rRNA sequences. For input table formats and scripts, see [community analyses](../community/).

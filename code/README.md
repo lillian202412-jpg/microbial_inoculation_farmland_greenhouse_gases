@@ -21,24 +21,22 @@ Rscript greenhouse-gas/total_ghg_mean.R inputs/total.xlsx results/total_ghg_mean
 Rscript greenhouse-gas/study_site_map.R inputs/sites.xlsx results/study_site_map.png
 ```
 
-Using the project workbooks, the 24 environmental importance scores matched the environmental rows of Table S1 to two decimal places. All 96 sample-size, slope, intercept and unadjusted P-value entries in the environmental part of Table S2 matched at the precision displayed. The total-GHG one-sample t-test returned mean lnRR 0.111841 (95% CI 0.029114–0.194568, n = 136).
-
-The random-forest script fits 1,000 trees using all supplied records for each gas and reports out-of-bag performance. The 70:30 predictive evaluation described in the manuscript requires a separate analysis for which the original code was unavailable. The display name MAT in the tables corresponds to Tavg in the analysis files. The plotting script orders solar radiation and precipitation according to the Figure 4 caption.
+The random-forest script reports out-of-bag performance for each gas. The study used GraphPad for the 70:30 training/test evaluation. The temperature variable is labeled `Tavg` in the analysis files and MAT in the tables.
 
 ### Environmental figure scripts for Tables S1 and S2
 
-The project scripts [for random forests](greenhouse-gas/source-scripts/environmental_random_forest_figures.R) and [for mixed-effects models](greenhouse-gas/source-scripts/environmental_lmer_figures.R) take an input workbook and an output directory as command-line arguments. Their original project filenames were `RANDOM_RF_3GASES(1).R` and `LME4_24plots(1).R`. Use the four-sheet environmental workbook described above (project filename `因子(4).xlsx`). The environmental input workbook must be supplied separately.
+Use the four-sheet environmental workbook described above (`因子(4).xlsx` in the project files). The [random-forest script](greenhouse-gas/source-scripts/environmental_random_forest_figures.R) plots variable importance for Table S1. The [mixed-effects figure script](greenhouse-gas/source-scripts/environmental_lmer_figures.R) plots the environmental regressions using `lme4` and `lmerTest`. For the environmental estimates in Table S2, use [environmental_mixed_models.R](greenhouse-gas/environmental_mixed_models.R) with `nlme`.
 
 ```sh
 Rscript greenhouse-gas/source-scripts/environmental_random_forest_figures.R inputs/environment.xlsx results/rf-figures
 Rscript greenhouse-gas/source-scripts/environmental_lmer_figures.R inputs/environment.xlsx results/lmer-figures
 ```
 
-For the figure scripts, install `readxl`, `ggplot2`, `dplyr` and `patchwork`, plus `randomForest` and `writexl` for the random forest or `lme4` and `lmerTest` for the mixed-effects models. The latter script fits 24 study-level random-intercept models by REML and uses Satterthwaite degrees of freedom for slope tests. On the project workbook, all 24 random-forest importance scores agree with the Table S1 environmental results. The mixed-effects figure script agrees with Table S2 for all 24 sample sizes and slopes at the displayed precision, but 19 of its 24 P values differ. For example, the CH₄–VPD slope test gives P = 0.0557 with `lmerTest` and P = 0.031 in Table S2. Use the `nlme` workflow above to reproduce the values in the supplementary table.
+Both figure scripts use `readxl`, `ggplot2`, `dplyr` and `patchwork`. The random-forest figures also require `randomForest` and `writexl`, and the regression plots require `lme4` and `lmerTest`.
 
 ### Soil results for Tables S1 and S2
 
-The [soil results workbook](../supporting-information/analysis-workbooks/soil_model_results.xlsx) preserves the saved importance scores in `Sheet1` and the regression summaries in `Sheet2`. The 36 soil importance entries in Table S1 and 144 soil regression entries in Table S2 (including NA entries) match the corresponding workbook values at the precision shown in the tables. The scripts that originally fitted the soil models have not been located.
+In the [soil results workbook](../supporting-information/analysis-workbooks/soil_model_results.xlsx), `Sheet1` contains the variable importance scores for Table S1 and `Sheet2` contains the regression summaries for Table S2.
 
 ### Table S4 Pearson correlations
 
@@ -48,7 +46,3 @@ The [correlation workbook](../supporting-information/analysis-workbooks/pearson_
 
 - [16S read processing](amplicon/) covers SRA retrieval through merged QIIME 2 feature tables and representative sequences.
 - [Community analyses](community/) covers network construction and stability, phylum composition, CO₂-associated LEfSe, and selected genus-level comparisons.
-
-## Coverage
-
-The archived workbooks document the soil analyses and Table S4. The original scripts for fitting the soil models, computing the S4 correlations and running the single-gas subgroup and crop/soil effect-size analyses were not located. Some figures and trees were prepared using external tools. Input files for the environmental models, per-sample metadata and sequencing reference files are required as separate inputs.
